@@ -4087,6 +4087,13 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 
 /* ---------- кнопка в шапке не выходит за экран ---------- */
 #bs .bs-nav-cta{flex:0 1 auto;min-width:0;white-space:nowrap;max-width:100%}
+/* Ольга 06.12.2026: «при скроллинге вверху какая-то полоса мелькает — убери».
+   Мелькали две вещи: кнопка в шапке выезжала на скролле, а по ней бежал
+   световой блик. Убраны обе: кнопка стоит на месте всегда, блика нет. */
+#bs .bs-nav-cta.bs-nav-cta-hide,
+#bs .bs-nav-cta{opacity:1!important;transform:none!important;visibility:visible!important;
+  transition:background .25s ease,border-color .25s ease}
+#bs .bs-nav-cta::after,#bs .bs-nav-cta::before{display:none!important;animation:none!important}
 #bs .bs-cta-short{display:none}
 @media(max-width:470px){
   #bs .bs-cta-full{display:none}
