@@ -2469,22 +2469,41 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
           <span class="bs-l1">от 25 000 ₽</span>
           <span class="bs-l2">в год</span>
         </h1>
-        <p class="bs-hero-terms">Тариф «Лайт» — 25 000 ₽ за год, пока приведённых клиентов не больше трёх. Стало больше — резидентство стоит 50 000 ₽ за год, условия перехода обсуждаем в Телеграме.</p>
-
-        <!-- Форма захвата как на основном сайте клуба (имя, телефон,
-             согласие). Ольга 06.12.2026: «пока только ТГ» — из двух
-             мессенджеров оставлен Телеграм. -->
+        <!-- Форма захвата как на основном сайте клуба (Ольга 06.12.2026):
+             сначала имя, потом телефон с +7 и флажком России, ниже кнопка
+             «Хочу лучшие условия», а Телеграм — отдельной иконкой. -->
         <form class="bs-lead" id="bsLead" novalidate>
           <div class="bs-lead-fields">
-            <input class="bs-lead-in" type="text" id="bsName" name="name" placeholder="Как тебя зовут" autocomplete="name" aria-label="Имя">
-            <input class="bs-lead-in" type="tel" id="bsPhone" name="phone" placeholder="Телефон" inputmode="tel" autocomplete="tel" aria-label="Телефон">
+            <span class="bs-lead-field">
+              <svg class="bs-lead-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg>
+              <input class="bs-lead-in" type="text" id="bsName" name="name" placeholder="Ваше имя" autocomplete="name" aria-label="Ваше имя">
+            </span>
+            <span class="bs-lead-field bs-lead-field-phone">
+              <svg class="bs-lead-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h2.8l1.4 3.6-2 1.3a11.5 11.5 0 0 0 5.3 5.3l1.3-2 3.6 1.4v2.8a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>
+              <span class="bs-lead-flag" aria-hidden="true">
+                <svg viewBox="0 0 21 15" width="21" height="15"><rect width="21" height="5" fill="#FFFFFF"/><rect y="5" width="21" height="5" fill="#0039A6"/><rect y="10" width="21" height="5" fill="#D52B1E"/></svg>
+              </span>
+              <span class="bs-lead-prefix" aria-hidden="true">+7</span>
+              <input class="bs-lead-in" type="tel" id="bsPhone" name="phone" placeholder="(000) 000-00-00" inputmode="tel" autocomplete="tel" aria-label="Телефон">
+            </span>
           </div>
           <input class="bs-lead-hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label class="bs-lead-ok" for="bsAgree">
             <input type="checkbox" id="bsAgree">
             <span>Согласен на обработку персональных данных по <a href="https://sandowfitness.ru/policy" target="_blank" rel="noopener">политике клуба</a></span>
           </label>
-          <button class="bs-btn bs-btn-gold bs-lead-btn" type="submit" id="bsLeadBtn">Продолжить в Telegram</button>
+          <div class="bs-lead-actions">
+            <button class="bs-btn bs-btn-gold bs-lead-btn" type="submit" id="bsLeadBtn">Хочу лучшие условия</button>
+            <a class="bs-lead-tg" href="https://t.me/SandowBazaBot?start=baza" target="_blank" rel="noopener" aria-label="Написать в Телеграме" title="Написать в Телеграме">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10.4" fill="currentColor" opacity=".14"/>
+                <circle cx="12" cy="12" r="10.4" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".7"/>
+                <g transform="translate(12 12) scale(.66) translate(-12 -12)">
+                  <path d="M21.6 4.3 2.9 11.5c-.9.3-.9 1.5.1 1.8l4.4 1.4 1.7 5.1c.2.7 1.1.9 1.6.3l2.4-2.6 4.5 3.3c.6.4 1.4.1 1.6-.6l3.1-14.6c.2-.8-.6-1.5-1.3-1.2z" fill="currentColor"/>
+                </g>
+              </svg>
+            </a>
+          </div>
           <p class="bs-lead-msg" id="bsLeadMsg" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -3948,31 +3967,47 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 /* первый экран — одна колонка: фигурка отсюда уехала вниз */
 #bs .bs-hero-grid{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
 #bs .bs-hero-col{max-width:640px}
-#bs .bs-hero-terms{max-width:52ch;margin:16px 0 24px;color:#CDC3B2;
-  font-size:clamp(13px,1.5vw,15.5px);line-height:1.5}
 
-/* форма захвата */
-#bs .bs-lead{max-width:470px;margin:0 0 4px}
-#bs .bs-lead-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#bs .bs-lead-in{width:100%;height:46px;padding:0 16px;border-radius:12px;
+/* форма захвата — как на основном сайте клуба */
+#bs .bs-lead{max-width:430px;margin:26px 0 4px}
+#bs .bs-lead-fields{display:grid;grid-template-columns:1fr;gap:10px}
+#bs .bs-lead-field{position:relative;display:block}
+#bs .bs-lead-ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);
+  width:18px;height:18px;color:rgba(244,239,227,.5);pointer-events:none;z-index:2}
+#bs .bs-lead-in{width:100%;height:48px;padding:0 16px 0 44px;border-radius:12px;
   border:1px solid rgba(233,199,126,.38);background:rgba(18,13,7,.86);
   color:var(--bs-ink);font:500 15px/1 "Archivo",system-ui,-apple-system,sans-serif;
   transition:border-color .25s ease,box-shadow .25s ease;-webkit-appearance:none;appearance:none}
-#bs .bs-lead-in::placeholder{color:rgba(244,239,227,.52)}
+#bs .bs-lead-in::placeholder{color:rgba(244,239,227,.5)}
 #bs .bs-lead-in:focus{outline:none;border-color:#E9C77E;
   box-shadow:0 0 0 3px rgba(233,199,126,.16)}
+#bs .bs-lead-field-phone .bs-lead-in{padding-left:98px;letter-spacing:.01em}
+#bs .bs-lead-flag{position:absolute;left:41px;top:50%;transform:translateY(-50%);
+  display:flex;pointer-events:none;z-index:2}
+#bs .bs-lead-flag svg{display:block;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.4)}
+#bs .bs-lead-prefix{position:absolute;left:68px;top:50%;transform:translateY(-50%);
+  font:600 15px/1 "Archivo",system-ui,sans-serif;color:var(--bs-ink);pointer-events:none;z-index:2}
 #bs .bs-lead-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 #bs .bs-lead-ok{display:flex;align-items:flex-start;gap:9px;margin:12px 0 16px;
   font-size:12.5px;line-height:1.45;color:var(--bs-dim);cursor:pointer}
 #bs .bs-lead-ok input{flex:0 0 auto;width:16px;height:16px;margin:1px 0 0;accent-color:#E9C77E}
 #bs .bs-lead-ok a{color:#E9C77E;border-bottom:1px solid rgba(233,199,126,.42)}
-#bs .bs-lead-btn{width:100%;font-size:15px}
+#bs .bs-lead-actions{display:flex;align-items:center;gap:10px}
+#bs .bs-lead-btn{flex:1 1 auto;width:auto;font-size:15px}
+/* Телеграм — отдельной иконкой, как на основном сайте */
+#bs .bs-lead-tg{flex:0 0 auto;width:48px;height:48px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;border:1px solid rgba(233,199,126,.5);
+  background:rgba(18,13,7,.9);color:#E9C77E;
+  transition:background .25s ease,border-color .25s ease,transform .25s ease}
+#bs .bs-lead-tg svg{width:21px;height:21px;margin-left:-1px}
+#bs .bs-lead-tg:hover{background:rgba(233,199,126,.16);border-color:#E9C77E;transform:translateY(-1px)}
+#bs .bs-lead-tg:focus-visible{outline:2px solid #E9C77E;outline-offset:3px}
 #bs .bs-lead-msg{margin:10px 0 0;font-size:12.5px;line-height:1.45}
 #bs .bs-lead-msg.bs-ok{color:#A8E3AF}
 #bs .bs-lead-msg.bs-err{color:#F3AC85}
 @media(max-width:600px){
-  #bs .bs-lead-fields{grid-template-columns:1fr}
-  #bs .bs-lead-in{height:44px}
+  #bs .bs-lead-in{height:46px}
+  #bs .bs-lead-btn{font-size:14px}
 }
 
 /* наследие с фигуркой — внизу страницы */
@@ -4021,8 +4056,10 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
   })();
 
   /* ---------- форма захвата первого экрана ----------
-     Заявка уходит в тот же приёмник, что и заявки бота (группа менеджеров
-     и 1С), с пометкой страницы. Дальше человек продолжает в Телеграме. */
+     Телефон — с маской и флажком России, как на основном сайте клуба.
+     Кнопка «Хочу лучшие условия» отправляет заявку в тот же приёмник, что
+     и заявки бота (группа менеджеров и 1С), с пометкой страницы. Телеграм —
+     отдельной иконкой рядом, она просто ведёт в бот. */
   (function(){
     var form = document.getElementById('bsLead');
     if(!form) return;
@@ -4031,7 +4068,6 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
         agree = document.getElementById('bsAgree'),
         btn = document.getElementById('bsLeadBtn'),
         msg = document.getElementById('bsLeadMsg');
-    var BOT = 'https://t.me/SandowBazaBot?start=baza';
     var LEAD = 'https://sandow-lead-bot-standalone.onrender.com/site-lead';
 
     function say(text, ok){
@@ -4039,13 +4075,35 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
       msg.className = 'bs-lead-msg' + (ok ? ' bs-ok' : ' bs-err');
     }
 
+    /* маска: в поле только цифры в виде (000) 000-00-00, «+7» стоит отдельно */
+    function цифры(){
+      var d = (phoneI.value || '').replace(/\D/g, '');
+      if(d.charAt(0) === '7' || d.charAt(0) === '8') d = d.slice(1);
+      return d.slice(0, 10);
+    }
+    function показатьМаску(){
+      var d = цифры(), out = '';
+      if(d.length) out = '(' + d.slice(0, 3);
+      if(d.length >= 3) out += ')';
+      if(d.length > 3) out += ' ' + d.slice(3, 6);
+      if(d.length > 6) out += '-' + d.slice(6, 8);
+      if(d.length > 8) out += '-' + d.slice(8, 10);
+      phoneI.value = out;
+    }
+    phoneI.addEventListener('input', показатьМаску);
+    phoneI.addEventListener('blur', function(){
+      if(!цифры().length) phoneI.value = '';
+    });
+    phoneI.addEventListener('focus', function(){
+      if(!phoneI.value) показатьМаску();
+    });
+
     form.addEventListener('submit', function(e){
       e.preventDefault();
-      var digits = (phoneI.value || '').replace(/\D/g, '');
       if((nameI.value || '').trim().length < 2){
-        say('Напиши имя — так проще ответить.'); nameI.focus(); return;
+        say('Напишите имя — так проще ответить.'); nameI.focus(); return;
       }
-      if(digits.length < 10){
+      if(цифры().length < 10){
         say('Телефон нужен целиком — десять цифр.'); phoneI.focus(); return;
       }
       if(!agree.checked){
@@ -4055,12 +4113,11 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
       btn.disabled = true;
       var было = btn.textContent;
       btn.textContent = 'Отправляем…';
-      var окно = window.open(BOT, '_blank');
       fetch(LEAD, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify({
-          phone: phoneI.value,
+          phone: '+7' + цифры(),
           name: (nameI.value || '').trim(),
           company: '',
           page: 'Тренерский хаб · /baza'
@@ -4068,14 +4125,13 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
       }).then(function(r){ return r.json(); }).then(function(res){
         if(!(res && res.ok)) throw new Error('bad');
         btn.disabled = false;
-        btn.textContent = 'Открыть Telegram';
-        btn.onclick = function(ev){ ev.preventDefault(); window.open(BOT, '_blank'); };
-        say('Заявка у нас. Продолжай в Telegram — там все условия и запись.', true);
+        btn.textContent = было;
+        say('Заявка у нас. Свяжемся и расскажем условия.', true);
+        form.reset();
       }).catch(function(){
         btn.disabled = false;
         btn.textContent = было;
-        say('Заявка не ушла. Позвони: +7 (495) 795-69-57 — или продолжи в Telegram.', false);
-        if(!окно) window.open(BOT, '_blank');
+        say('Заявка не ушла. Позвоните: +7 (495) 795-69-57 — или напишите в Телеграм.', false);
       });
     });
   })();
