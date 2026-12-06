@@ -2075,7 +2075,7 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
        просили). Суета убрана другим: вращение малых сравнялось с большой
        (0.16 вместо 0.42) и пыль стала тише (220 вместо 800). Полёт виден,
        роя нет. На телефоне своя ветка ниже. */
-    const orbitN=2;
+    const orbitN=1;
     const orbitR=isMobile?2.7:3.9;
     /* На телефоне кадр узкий — круговая орбита уводит гантели за края, и экран
        большую часть времени пустой (замечание Ольги). Поэтому на телефоне
@@ -2329,7 +2329,9 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
       [ 0.58,-0.84, 0.30,  0.10],
       [-0.30,-0.99, 0.24, -0.06]
     ];
-    const сколько=телефон?2:3;
+    /* Ольга 06.12.2026: «уменьшить количество летающих гантелей, так как ещё
+       снег идёт» — на большом экране две, на телефоне одна. */
+    const сколько=телефон?1:2;
     const гантели=[];
     for(let i=0;i<сколько;i++){
       const р=РАСКЛАДКА[i];
@@ -2674,7 +2676,7 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
             <img class="bs-lift" src="img/oborud-2-v80.jpg" alt="Свободные веса и стойки в зале" loading="lazy">
           </figure>
           <h3 class="bs-adv-h">01. Оборудование <span class="bs-accent">под клиента</span></h3>
-          <p>Оригинальные тренажёры производства США и Италии. Разные бренды — для подбора под телосложение и уровень клиента.</p>
+          <p>Оригинальные тренажёры производства США и Италии. Разные бренды — для подбора <em class="bs-accent">под телосложение и уровень клиента</em>.</p>
           <ul class="bs-adv-list">
             <li><b>Nautilus, Bodystyle, Hammer</b> — тренер узнаёт по качеству сборки</li>
             <li><b>Два олимпийских грифа Eleiko</b> — шведский бренд, сталь держит вес</li>
@@ -2688,7 +2690,7 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
             <img class="bs-lift" src="img/ipatova-v80.jpg" alt="Нина Ипатова ведёт персональную тренировку в зале клуба" loading="lazy">
           </figure>
           <h3 class="bs-adv-h">02. Без очередей <span class="bs-accent">даже вечером</span></h3>
-          <p>Не нужно ждать тренажёр. Веди занятие по своему плану, без вынужденных пауз.</p>
+          <p><em class="bs-accent">Не нужно ждать тренажёр.</em> Веди занятие по своему плану, без вынужденных пауз.</p>
           <ul class="bs-adv-list">
             <li><b>Зал 1100 м²</b> — место есть и в час пик</li>
             <li><b>Круглосуточно</b> — вход по браслету</li>
@@ -2705,7 +2707,7 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
                  «Большие окна — твой комфорт, когда проводишь в зале много часов». -->
           </figure>
           <h3 class="bs-adv-h">03. Окна, свет <span class="bs-accent">и комфорт</span></h3>
-          <p>Большие окна — твой комфорт, <b>когда проводишь в зале много часов</b>. Полотенца и питьевая вода — в клубе.</p>
+          <p>Большие окна — твой комфорт, <em class="bs-accent">когда проводишь в зале много часов</em>. <b>Полотенца и питьевая вода</b> — в клубе.</p>
           <ul class="bs-adv-list">
             <li><b>Финская сауна и душевые</b></li>
             <li><b>Раздевалки</b> — переодеться и оставить вещи</li>
@@ -4106,6 +4108,11 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 #bs .bs-adv-card p,
 #bs .bs-adv-list li{color:rgba(244,239,227,.9)!important}
 #bs .bs-adv-card p{font-size:15px}
+/* акценты в блоке преимуществ: бренды и главные слова — золотом,
+   как «под клиента» в заголовке карточки */
+#bs .bs-adv-list b{color:#E9C77E!important;font-weight:600}
+#bs .bs-adv-card p b{color:#E9C77E!important;font-weight:600}
+#bs .bs-adv-card p em.bs-accent{font-style:normal;font-weight:600}
 
 /* ---------- бегущая строка как на основном сайте ---------- */
 #bs .bs-tick-wrap{margin-top:26px;padding:12px 0 16px;
